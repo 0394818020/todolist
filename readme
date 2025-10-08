@@ -1,4 +1,4 @@
-npm i express mysql2 cors
+npm i
 
 cd app/back_end
 node server.js
