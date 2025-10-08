@@ -1,0 +1,146 @@
+body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 35px;
+    justify-self: center;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(125deg,#ecdaff , #a371d4);
+    background-attachment: fixed;
+}
+
+#main {
+    justify-self: center;
+    display: block;
+    border: 2px solid black;
+    width: 550px;
+    height: 290px;
+    border-radius: 20px;
+    background-color: #e0fdfd;
+    margin: 16vh 0 0 0;
+    box-shadow: 0px 6px 200px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    text-align: center;
+}
+
+#Input {
+    display: flex;
+    justify-self: center;
+}
+
+input {
+    width: 400px;
+    height: 50px;
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    font-size: 25px;
+}
+
+button {
+    width: 80px;
+    border-radius: 0 10px 10px 0;
+    font-size: 20px;
+    border-left-color: black;
+    cursor: pointer;
+}
+
+.add {
+    background: url("icon/add.png") no-repeat center center;
+    background-color: #f0ebdd;
+}
+
+.add:hover {
+    background: url("icon/add2.png") no-repeat center center;
+    background-color: rgb(58, 52, 52);
+}
+
+.submit {
+    border-radius: 0;
+    padding: 2px;
+    height: 60px;
+    width: 100px;
+    margin: auto 5px;
+    background: url("icon/tick.png") no-repeat center center;
+    background-color: rgb(211, 167, 109);
+}
+
+.delete {
+    background: url("icon/New\ Piskel.png") no-repeat center center;
+    background-color: rgb(211, 167, 109);
+}
+
+button:hover {
+    background-color: rgb(48, 46, 46);
+    color: #fff;
+}
+
+.submit:hover {
+    transition-duration: 0.3s;
+    transform: scale(1.1);
+}
+
+#output {
+    height: 350px;
+    width: 650px;
+    margin-top: 20px;
+    border-radius: 10px 10px 0 0;
+    border-style: solid;
+    background-color: #fff;
+}
+
+.header {
+    padding-top: 5px;
+    margin: 0;
+    background-color: antiquewhite;
+    border-style: solid;
+    border-top: none;
+    border-right: none;
+    border-left: none;
+    border-radius: 10px 10px 0 0;
+}
+
+h2 {
+    margin: 0;
+    margin-top: 10px;
+    margin-left: 20px;
+    padding: 0;
+}
+
+ul {
+    scrollbar-width: auto;
+    height: 200px;
+    width: 550px;
+    margin-left: 30px;
+    margin-right: 30px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+li {
+    padding: 8px 12px;
+    border-bottom: 2px solid #bbb;
+    font-size: 25px;
+    margin-right: 30px;
+    cursor: pointer;
+    color: #070505;
+}
+
+.choice {
+    background-color: rgb(175, 173, 173);
+}
+
+.select {
+    background-color: rgb(145, 143, 143);
+}
+
+#control {
+    justify-self: center;
+    background-color: antiquewhite;
+    border-style: solid;
+    width: 650px;
+    display: flex;
+    justify-content: right;
+    height: 70px;
+}
+

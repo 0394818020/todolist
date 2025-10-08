@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div id="main">
+        <h1>TO DO LIST</h1>
+        <div id="Input">
+            <input type="text" class="job-text" placeholder="Nhập vào đây..." maxlength="30">
+            
+            <button class="add" onclick="Add()"></button>
+        </div>
+    </div>
+    <div id="output">
+        <div class="header">
+            <h2>List:</h2>
+        </div>
+        <div id="List">
+            <ul>
+            </ul>
+        </div>
+        <div id="control">
+            <button class="submit" onclick="Submit()"></button>
+            <button class="submit delete" onclick="Delete()"></button>
+        </div>
+    </div>
+    <script src="script2.js"></script>
+</body>
+</html>
