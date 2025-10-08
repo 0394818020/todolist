@@ -1,5 +1,5 @@
-require('dotenv').config();
-
+const dotenv = require('dotenv');
+dotenv.config();
 const mysql = require('mysql2');
 
 const connect = mysql.createConnection({
