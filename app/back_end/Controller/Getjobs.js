@@ -18,7 +18,7 @@ router.get("/jobs", (req, res) => {
         }
 
         const user_id = result[0].id;
-        const getJobssql = "SELECT job FROM job WHERE user_id = ?";
+        const getJobssql = "SELECT job, job_id FROM job WHERE user_id = ?";
         db.query(getJobssql, [user_id], (err, result) => {
             if (err) {
                 console.error("Lỗi hệ thống: không tìm thấy id");

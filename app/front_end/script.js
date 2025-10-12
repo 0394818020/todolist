@@ -187,6 +187,6 @@ async function checkUser (username, password, api) {
     } else {
         alert('Đăng nhập thành công!');
         localStorage.setItem("username", username);
-        window.location.href = "app.html"
+        window.location.href = "app.html";
     }
 }

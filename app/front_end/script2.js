@@ -1,7 +1,8 @@
+const lch = "http://localhost:3000/Users";
+
 async function Add() {
     let job = document.querySelector('.job-text').value;
     let username = localStorage.getItem("username");
-    console.log(username);
     if (!job) {
         alert('Không bỏ trống!');
         return;
@@ -13,7 +14,7 @@ async function Add() {
         body: JSON.stringify({ username, job})
     }
 
-    const res = await fetch("http://localhost:3000/Users/jobs", options);
+    const res = await fetch(lch + "/jobs", options);
     if (!res.ok) {
         console.log("Lỗi server", res.status);
         return;
@@ -31,12 +32,51 @@ async function Add() {
     }
     else {
         console.log("THêm thành công!");
+        LoadJobs();
     }
+}
+
+function getItem() {
+    return document.querySelector('.select').getAttribute("id");
+}
+
+async function Submit() {
+    const username = localStorage.getItem("username");
+    const job_id = getItem();
+
+    const options = {
+        method: "POST",
+        headers: {"Content-Type" : "application/json"},
+        body: JSON.stringify({username, job_id})
+    }
+
+    const res = await fetch(lch + "/submit", options);
+    if (!res.ok) {
+        console.error("Lỗi hệ thống f");
+        return;
+    }
+    Delete();
+}
+
+async function Delete() {
+    const job_id = getItem();
+
+    const res = await fetch(lch + `/delete/${job_id}`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json"
+        }
+    });
+    if (!res.ok) {
+        console.error("Lỗi hệ thống!");
+        return;
+    }
+    LoadJobs();
+    
 }
 
 async function LoadJobs() {
     let username = localStorage.getItem('username');
-    console.log(username);
     
     const options = {
         method: "GET",
@@ -59,10 +99,14 @@ async function LoadJobs() {
     }
 
     let ul = document.querySelector('ul');
+
+    ul.textContent = "";
     let i = 1;
     data.forEach(j => {
         let li = document.createElement('li');
-        li.innerText = i++ + ". " + j.job;
+        
+        li.textContent = i++ +". " + j.job;
+        li.setAttribute("id", j.job_id);
         console.log(li)
         ul.appendChild(li);
     })
@@ -90,7 +134,9 @@ ul.addEventListener('mouseout', function (e) {
 ul.addEventListener('click', function (e) {
     ul.querySelectorAll("li").forEach(li => li.classList.remove('select'));
 
-    if (e.target.tagName === "LI")
+    if (e.target.tagName === "LI") {
         e.target.classList.add('select');
+    }
+    getItem();
 })
 
