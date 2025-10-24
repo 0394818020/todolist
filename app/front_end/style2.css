@@ -80,6 +80,16 @@ button:hover {
     transform: scale(1.1);
 }
 
+.submit .done {
+    background-color: rgb(68, 143, 68);
+    color: white;
+    opacity: 0;
+} 
+
+.success-list {
+    border-radius: 0 10px 0 0;
+}
+
 #output {
     height: 350px;
     width: 650px;
@@ -98,6 +108,8 @@ button:hover {
     border-right: none;
     border-left: none;
     border-radius: 10px 10px 0 0;
+    display: flex;
+    gap: 410px;
 }
 
 h2 {

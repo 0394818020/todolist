@@ -1,4 +1,5 @@
 const lch = "http://localhost:3000/Users";
+const buttons = document.querySelectorAll('.submit');
 
 async function Add() {
     let job = document.querySelector('.job-text').value;
@@ -37,7 +38,10 @@ async function Add() {
 }
 
 function getItem() {
-    return document.querySelector('.select').getAttribute("id");
+    const task_selected = document.querySelector('.select');
+
+    if (task_selected)
+        return task_selected.getAttribute("id");
 }
 
 async function Submit() {
@@ -107,7 +111,6 @@ async function LoadJobs() {
         
         li.textContent = i++ +". " + j.job;
         li.setAttribute("id", j.job_id);
-        console.log(li)
         ul.appendChild(li);
     })
 }
